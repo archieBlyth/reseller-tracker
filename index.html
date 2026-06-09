@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<!-- saved from url=(0117)file:///Users/betsyok/Documents/Codex/2026-06-09/write-code-for-a-reselling-app/outputs/reselling-profit-tracker.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#166f4f">
+  <meta name="description" content="A reselling profit, inventory, tax estimate, and margin tracker for online sellers.">
+  <link rel="manifest" href="file:///Users/betsyok/Documents/Codex/2026-06-09/write-code-for-a-reselling-app/outputs/manifest.json">
+  <link rel="icon" href="file:///Users/betsyok/Documents/Codex/2026-06-09/write-code-for-a-reselling-app/outputs/icon.svg" type="image/svg+xml">
+  <title>Reselling Profit Tracker</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17212b;
+      --muted: #667481;
+      --line: #d9e1e7;
+      --soft: #f5f7f9;
+      --panel: #ffffff;
+      --green: #166f4f;
+      --green-soft: #e5f4ed;
+      --blue: #245a92;
+      --blue-soft: #e8f1fa;
+      --red: #b4403a;
+      --amber: #9a621a;
+      --shadow: 0 14px 35px rgba(28, 39, 49, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #eef3f6;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(315px, 405px) 1fr;
+    }
+
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--line);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .brand,
+    .topbar,
+    .toolbar,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      align-items: flex-start;
+    }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 800;
+      font-size: 20px;
+      flex: 0 0 auto;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 21px;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    .subtle {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .composer,
+    .settings,
+    .panel,
+    .message-card,
+    .empty,
+    .metric {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .composer,
+    .settings,
+    .panel {
+      padding: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    label {
+      color: #324251;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    textarea,
+    input,
+    select {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+      padding: 10px 11px;
+    }
+
+    textarea {
+      min-height: 116px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    textarea:focus,
+    input:focus,
+    select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(36, 90, 146, 0.12);
+    }
+
+    .grid-2,
+    .grid-3,
+    .summary-grid,
+    .section-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .grid-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .summary-grid {
+      grid-template-columns: repeat(5, minmax(130px, 1fr));
+      gap: 12px;
+    }
+
+    .section-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .actions,
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .primary,
+    .secondary,
+    .danger,
+    .auth-button {
+      min-height: 42px;
+      border-radius: 7px;
+      padding: 0 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .primary {
+      flex: 1;
+      background: var(--green);
+      color: #fff;
+    }
+
+    .secondary {
+      background: var(--soft);
+      color: #233342;
+      border-color: var(--line);
+    }
+
+    .danger {
+      background: #f8ecea;
+      color: var(--red);
+      border-color: #efc7c2;
+    }
+
+    .auth-button {
+      width: 100%;
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--line);
+      margin-top: 10px;
+    }
+
+    .auth-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .account-box {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+    }
+
+    .account-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .hint {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    main {
+      padding: 26px;
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .topbar {
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .topbar h2 {
+      font-size: 25px;
+    }
+
+    .metric {
+      padding: 15px;
+      min-height: 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .metric strong {
+      font-size: 25px;
+    }
+
+    .profit strong {
+      color: var(--green);
+    }
+
+    .margin strong {
+      color: var(--blue);
+    }
+
+    .tax strong {
+      color: var(--amber);
+    }
+
+    .toolbar {
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .toolbar input {
+      max-width: 340px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 7px;
+      min-height: 38px;
+      padding: 0 12px;
+      font-weight: 800;
+      color: #344554;
+    }
+
+    .tab.active {
+      background: var(--blue-soft);
+      border-color: #cfe0f1;
+      color: var(--blue);
+    }
+
+    .view {
+      display: none;
+      gap: 12px;
+    }
+
+    .view.active {
+      display: grid;
+    }
+
+    .message-card {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+    }
+
+    .message-card h3 {
+      margin-bottom: 5px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    .pill {
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      color: #344554;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .profit-pill {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: #b9decf;
+    }
+
+    .status-pill {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: #cfe0f1;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: start;
+      gap: 8px;
+    }
+
+    .icon-button {
+      width: 38px;
+      height: 38px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .icon-button:hover {
+      color: var(--red);
+      border-color: #efc7c2;
+      background: #fff8f7;
+    }
+
+    .empty {
+      padding: 34px 18px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .preview {
+      margin-top: 14px;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      border: 1px solid #cfe0f1;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .preview-row,
+    .table-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      gap: 12px;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .preview-row {
+      grid-template-columns: 1fr auto;
+    }
+
+    .table {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .table-row {
+      border-bottom: 1px solid var(--line);
+      padding: 9px 0;
+    }
+
+    .table-row:last-child {
+      border-bottom: 0;
+    }
+
+    .table-head {
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .backup-input {
+      display: none;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .check-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      align-items: start;
+      border-bottom: 1px solid var(--line);
+      padding: 0 0 10px;
+    }
+
+    .check-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .check-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .notice {
+      border: 1px solid #ead5a8;
+      background: #fff8e8;
+      color: #5f4316;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .mobile-only {
+      display: none;
+    }
+
+    @media (max-width: 1000px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      body {
+        background: var(--panel);
+      }
+
+      .app {
+        min-height: auto;
+      }
+
+      .sidebar,
+      main {
+        padding: 14px;
+      }
+
+      .sidebar {
+        gap: 14px;
+      }
+
+      main {
+        gap: 14px;
+      }
+
+      .composer,
+      .settings,
+      .panel,
+      .message-card,
+      .metric,
+      .empty {
+        box-shadow: none;
+      }
+
+      .composer,
+      .settings,
+      .panel {
+        padding: 14px;
+      }
+
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-grid {
+        gap: 8px;
+      }
+
+      .metric {
+        min-height: auto;
+        padding: 12px 14px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .metric strong {
+        font-size: 21px;
+        text-align: right;
+      }
+
+      .topbar,
+      .toolbar,
+      .message-card {
+        display: grid;
+      }
+
+      .topbar {
+        gap: 12px;
+      }
+
+      .topbar h2 {
+        font-size: 22px;
+      }
+
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tab,
+      .primary,
+      .secondary,
+      .danger,
+      .auth-button,
+      input,
+      select {
+        min-height: 46px;
+      }
+
+      textarea {
+        min-height: 104px;
+      }
+
+      .actions,
+      .button-row {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar input {
+        max-width: none;
+      }
+
+      .message-card {
+        gap: 12px;
+        padding: 14px;
+      }
+
+      .card-actions {
+        justify-content: end;
+      }
+
+      .icon-button {
+        width: 44px;
+        height: 44px;
+      }
+
+      .pill {
+        padding: 7px 10px;
+        font-size: 13px;
+      }
+
+      .table-row {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-only {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="mark">R</div>
+        <div>
+          <h1>Resell Ledger</h1>
+          <p class="subtle">Message-based reselling tracker</p>
+        </div>
+      </div>
+
+      <section class="settings" aria-labelledby="account-title">
+        <h2 id="account-title">Account</h2>
+        <div class="account-box" id="accountBox">
+          <div class="row">
+            <div class="account-avatar" id="accountAvatar">?</div>
+            <div>
+              <p id="accountName">Not signed in</p>
+              <p class="subtle" id="accountEmail">Add Firebase settings to enable sign-in.</p>
+            </div>
+          </div>
+        </div>
+        <button class="auth-button" id="googleSignInBtn" type="button">Continue with Google</button>
+        <button class="auth-button" id="appleSignInBtn" type="button">Continue with Apple</button>
+        <button class="secondary" id="signOutBtn" type="button" hidden="">Sign out</button>
+        <p class="hint" id="authHint">Sign-in is wired for Firebase Authentication. Add your Firebase config, then enable Google and Apple providers.</p>
+      </section>
+
+      <section class="composer" aria-labelledby="add-title">
+        <h2 id="add-title">Add sale message</h2>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Example: Sold Nike hoodie for £45, bought for £18, platform fee £4.50"></textarea>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="packagingName">Packaging type</label>
+            <input id="packagingName" list="packagingPresets" placeholder="Polymailer, box, envelope">
+            <datalist id="packagingPresets"><option value="Polymailer"></option><option value="Padded envelope"></option><option value="Small box"></option><option value="Large box"></option></datalist>
+          </div>
+          <div class="field">
+            <label for="packagingCost">Packaging cost</label>
+            <input id="packagingCost" inputmode="decimal" placeholder="0.00">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="platform">Platform</label>
+            <select id="platform"><option value="Manual fee">Manual fee</option><option value="eBay estimate">eBay estimate</option><option value="Depop estimate">Depop estimate</option><option value="Etsy estimate">Etsy estimate</option><option value="Vinted">Vinted</option></select>
+          </div>
+          <div class="field">
+            <label for="fees">Selling fees</label>
+            <input id="fees" inputmode="decimal" placeholder="Auto or 0">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="sold">Sale price</label>
+            <input id="sold" inputmode="decimal" placeholder="Auto">
+          </div>
+          <div class="field">
+            <label for="cost">Item cost</label>
+            <input id="cost" inputmode="decimal" placeholder="Auto">
+          </div>
+        </div>
+
+        <div class="preview" id="preview" aria-live="polite">
+        <div class="preview-row"><span>Turnover</span><strong>£0.00</strong></div>
+        <div class="preview-row"><span>Total costs</span><strong>£0.00</strong></div>
+        <div class="preview-row"><span>Profit before tax</span><strong>£0.00</strong></div>
+        <div class="preview-row"><span>Profit margin</span><strong>0.0%</strong></div>
+      </div>
+
+        <div class="actions">
+          <button class="primary" id="addBtn" type="button">+ Add sale</button>
+          <button class="secondary" id="clearBtn" type="button">Clear</button>
+        </div>
+        <p class="hint">Fees can be typed manually or estimated from the selected platform.</p>
+      </section>
+
+      <section class="settings" aria-labelledby="settings-title">
+        <h2 id="settings-title">Tax settings</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="taxRate">Tax rate</label>
+            <input id="taxRate" inputmode="decimal" value="20">
+          </div>
+          <div class="field">
+            <label for="taxMode">Tax basis</label>
+            <select id="taxMode">
+              <option value="profit">Profit</option>
+              <option value="turnover">Turnover</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint">This is an estimate for planning. Check local rules before filing.</p>
+      </section>
+
+      <section class="settings" aria-labelledby="preset-title">
+        <h2 id="preset-title">Packaging presets</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="presetName">Name</label>
+            <input id="presetName" placeholder="Small box">
+          </div>
+          <div class="field">
+            <label for="presetCost">Cost</label>
+            <input id="presetCost" inputmode="decimal" placeholder="1.25">
+          </div>
+        </div>
+        <div class="actions">
+          <button class="secondary" id="savePresetBtn" type="button">Save preset</button>
+        </div>
+        <div class="pill-row" id="presetList">
+        <button class="pill" type="button" data-use-preset="Polymailer">Polymailer £0.35</button>
+      
+        <button class="pill" type="button" data-use-preset="Padded envelope">Padded envelope £0.75</button>
+      
+        <button class="pill" type="button" data-use-preset="Small box">Small box £1.25</button>
+      
+        <button class="pill" type="button" data-use-preset="Large box">Large box £2.50</button>
+      </div>
+      </section>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div>
+          <h2>Profit dashboard</h2>
+          <p class="subtle">Track sales, turnover, tax, inventory, and backup files.</p>
+        </div>
+        <button class="danger" id="resetBtn" type="button">Reset all</button>
+      </div>
+
+      <section class="summary-grid" aria-label="Summary">
+        <div class="metric">
+          <span>Turnover</span>
+          <strong id="turnoverTotal">£0.00</strong>
+        </div>
+        <div class="metric profit">
+          <span>Profit before tax</span>
+          <strong id="profitTotal">£0.00</strong>
+        </div>
+        <div class="metric tax">
+          <span>Tax estimate</span>
+          <strong id="taxTotal">£0.00</strong>
+        </div>
+        <div class="metric">
+          <span>Net after tax</span>
+          <strong id="netTotal">£0.00</strong>
+        </div>
+        <div class="metric margin">
+          <span>Average margin</span>
+          <strong id="marginTotal">0.0%</strong>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <div class="tabs" role="tablist" aria-label="Tracker views">
+          <button class="tab active" data-view="sales" type="button">Sales</button>
+          <button class="tab" data-view="monthly" type="button">Monthly</button>
+          <button class="tab" data-view="inventory" type="button">Inventory</button>
+          <button class="tab" data-view="insights" type="button">Best sellers</button>
+          <button class="tab" data-view="backup" type="button">Backup</button>
+          <button class="tab" data-view="business" type="button">Business setup</button>
+        </div>
+        <input id="search" placeholder="Search sales or inventory">
+      </div>
+
+      <section class="view active" id="salesView">
+        <p class="subtle" id="countLabel">0 sales</p>
+        <div id="messages"><div class="empty">No sales match the current view.</div></div>
+      </section>
+
+      <section class="view" id="monthlyView">
+        <div class="panel">
+          <h2>Monthly profit view</h2>
+          <div class="table" id="monthlyTable"><div class="empty">Monthly numbers appear after your first sale.</div></div>
+        </div>
+      </section>
+
+      <section class="view" id="inventoryView">
+        <div class="section-grid">
+          <div class="panel">
+            <h2>Add inventory item</h2>
+            <div class="field">
+              <label for="inventoryItem">Item</label>
+              <input id="inventoryItem" placeholder="Adidas trainers">
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label for="inventoryCost">Cost</label>
+                <input id="inventoryCost" inputmode="decimal" placeholder="18">
+              </div>
+              <div class="field">
+                <label for="inventoryListPrice">List price</label>
+                <input id="inventoryListPrice" inputmode="decimal" placeholder="45">
+              </div>
+              <div class="field">
+                <label for="inventoryStatus">Status</label>
+                <select id="inventoryStatus">
+                  <option value="Listed">Listed</option>
+                  <option value="Unlisted">Unlisted</option>
+                  <option value="Sold">Sold</option>
+                </select>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="primary" id="addInventoryBtn" type="button">+ Add item</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Inventory totals</h2>
+            <div class="table" id="inventoryTotals">
+        <div class="preview-row"><span>Items</span><strong>0</strong></div>
+        <div class="preview-row"><span>Listed</span><strong>0</strong></div>
+        <div class="preview-row"><span>Total cost</span><strong>£0.00</strong></div>
+        <div class="preview-row"><span>List value</span><strong>£0.00</strong></div>
+      </div>
+          </div>
+        </div>
+        <div id="inventoryList"><div class="empty">No inventory items match the current view.</div></div>
+      </section>
+
+      <section class="view" id="insightsView">
+        <div class="section-grid">
+          <div class="panel">
+            <h2>Best profit items</h2>
+            <div class="table" id="bestProfitTable"><div class="empty">Best profit items appear after sales are added.</div></div>
+          </div>
+          <div class="panel">
+            <h2>Best selling names</h2>
+            <div class="table" id="bestSellerTable"><div class="empty">Best sellers appear after sales are added.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="backupView">
+        <div class="section-grid">
+          <div class="panel">
+            <h2>Export</h2>
+            <p class="subtle">Download sales for spreadsheets or save a full app backup.</p>
+            <div class="button-row">
+              <button class="primary" id="exportCsvBtn" type="button">Export CSV</button>
+              <button class="secondary" id="exportBackupBtn" type="button">Export backup</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Import</h2>
+            <p class="subtle">Restore a backup file made from this app.</p>
+            <div class="button-row">
+              <button class="secondary" id="importBackupBtn" type="button">Import backup</button>
+              <input class="backup-input" id="backupFile" type="file" accept="application/json,.json">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="businessView">
+        <div class="section-grid">
+          <div class="panel">
+            <h2>Commercial readiness</h2>
+            <div class="checklist">
+              <div class="check-item">
+                <div class="check-dot">1</div>
+                <div>
+                  <h3>Cloud database</h3>
+                  <p class="subtle">Use a hosted database so each customer keeps private data across phone, laptop, and browser resets.</p>
+                </div>
+              </div>
+              <div class="check-item">
+                <div class="check-dot">2</div>
+                <div>
+                  <h3>User accounts</h3>
+                  <p class="subtle">Google and Apple sign-in are now wired through Firebase Authentication. Add your Firebase config and enable both providers before launch.</p>
+                </div>
+              </div>
+              <div class="check-item">
+                <div class="check-dot">3</div>
+                <div>
+                  <h3>Payments</h3>
+                  <p class="subtle">Connect Stripe or another payment provider for subscriptions, invoices, trials, and cancellation.</p>
+                </div>
+              </div>
+              <div class="check-item">
+                <div class="check-dot">4</div>
+                <div>
+                  <h3>Support and onboarding</h3>
+                  <p class="subtle">Add a help email, simple setup guide, and a clear way for users to export their data.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Legal and privacy notes</h2>
+            <div class="notice">
+              Tax figures in this app are estimates for planning only. Customers should check their local rules or speak to a qualified adviser before filing.
+            </div>
+            <div class="checklist">
+              <div class="check-item">
+                <div class="check-dot">✓</div>
+                <div>
+                  <h3>Terms</h3>
+                  <p class="subtle">Add terms of use covering subscriptions, refunds, acceptable use, liability, and tax disclaimer wording.</p>
+                </div>
+              </div>
+              <div class="check-item">
+                <div class="check-dot">✓</div>
+                <div>
+                  <h3>Privacy policy</h3>
+                  <p class="subtle">Explain what customer data is stored, why it is stored, who processes it, and how users can delete it.</p>
+                </div>
+              </div>
+              <div class="check-item">
+                <div class="check-dot">✓</div>
+                <div>
+                  <h3>Backups</h3>
+                  <p class="subtle">Keep manual export/import, then add automatic cloud backups once the hosted version exists.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Installable app status</h2>
+          <p class="subtle">This version now includes app install metadata. When hosted on a website with HTTPS, users can install it from their browser like a lightweight app.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const money = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
+    const storeKey = "resell-ledger-sales-v2";
+    const inventoryKey = "resell-ledger-inventory-v1";
+    const settingsKey = "resell-ledger-settings-v2";
+
+    const defaultPackaging = [
+      { name: "Polymailer", cost: 0.35 },
+      { name: "Padded envelope", cost: 0.75 },
+      { name: "Small box", cost: 1.25 },
+      { name: "Large box", cost: 2.5 }
+    ];
+
+    const platformFees = [
+      { name: "Manual fee", percent: 0, fixed: 0 },
+      { name: "eBay estimate", percent: 12.8, fixed: 0.3 },
+      { name: "Depop estimate", percent: 10, fixed: 0 },
+      { name: "Etsy estimate", percent: 9.5, fixed: 0.2 },
+      { name: "Vinted", percent: 0, fixed: 0 }
+    ];
+
+    const els = {
+      message: document.querySelector("#message"),
+      packagingName: document.querySelector("#packagingName"),
+      packagingCost: document.querySelector("#packagingCost"),
+      packagingPresets: document.querySelector("#packagingPresets"),
+      platform: document.querySelector("#platform"),
+      sold: document.querySelector("#sold"),
+      cost: document.querySelector("#cost"),
+      fees: document.querySelector("#fees"),
+      preview: document.querySelector("#preview"),
+      addBtn: document.querySelector("#addBtn"),
+      clearBtn: document.querySelector("#clearBtn"),
+      resetBtn: document.querySelector("#resetBtn"),
+      accountAvatar: document.querySelector("#accountAvatar"),
+      accountName: document.querySelector("#accountName"),
+      accountEmail: document.querySelector("#accountEmail"),
+      googleSignInBtn: document.querySelector("#googleSignInBtn"),
+      appleSignInBtn: document.querySelector("#appleSignInBtn"),
+      signOutBtn: document.querySelector("#signOutBtn"),
+      authHint: document.querySelector("#authHint"),
+      turnoverTotal: document.querySelector("#turnoverTotal"),
+      profitTotal: document.querySelector("#profitTotal"),
+      taxTotal: document.querySelector("#taxTotal"),
+      netTotal: document.querySelector("#netTotal"),
+      marginTotal: document.querySelector("#marginTotal"),
+      messages: document.querySelector("#messages"),
+      search: document.querySelector("#search"),
+      countLabel: document.querySelector("#countLabel"),
+      taxRate: document.querySelector("#taxRate"),
+      taxMode: document.querySelector("#taxMode"),
+      presetName: document.querySelector("#presetName"),
+      presetCost: document.querySelector("#presetCost"),
+      savePresetBtn: document.querySelector("#savePresetBtn"),
+      presetList: document.querySelector("#presetList"),
+      monthlyTable: document.querySelector("#monthlyTable"),
+      inventoryItem: document.querySelector("#inventoryItem"),
+      inventoryCost: document.querySelector("#inventoryCost"),
+      inventoryListPrice: document.querySelector("#inventoryListPrice"),
+      inventoryStatus: document.querySelector("#inventoryStatus"),
+      addInventoryBtn: document.querySelector("#addInventoryBtn"),
+      inventoryTotals: document.querySelector("#inventoryTotals"),
+      inventoryList: document.querySelector("#inventoryList"),
+      bestProfitTable: document.querySelector("#bestProfitTable"),
+      bestSellerTable: document.querySelector("#bestSellerTable"),
+      exportCsvBtn: document.querySelector("#exportCsvBtn"),
+      exportBackupBtn: document.querySelector("#exportBackupBtn"),
+      importBackupBtn: document.querySelector("#importBackupBtn"),
+      backupFile: document.querySelector("#backupFile")
+    };
+
+    const oldSales = JSON.parse(localStorage.getItem("resell-ledger-sales-v1") || "[]");
+    let sales = normalizeSales(JSON.parse(localStorage.getItem(storeKey) || JSON.stringify(oldSales)));
+    let inventory = JSON.parse(localStorage.getItem(inventoryKey) || "[]");
+    const settings = {
+      taxRate: "20",
+      taxMode: "profit",
+      packagingPresets: defaultPackaging,
+      ...JSON.parse(localStorage.getItem(settingsKey) || "{}")
+    };
+
+    function toNumber(value) {
+      const parsed = Number(String(value || "").replace(/[^\d.-]/g, ""));
+      return Number.isFinite(parsed) ? parsed : 0;
+    }
+
+    function formatPercent(value) {
+      return `${(toNumber(value) * 100).toFixed(1)}%`;
+    }
+
+    function uid() {
+      return crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random());
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char]));
+    }
+
+    function parseAmountAfter(text, words) {
+      const clean = text.toLowerCase();
+      for (const word of words) {
+        const pattern = new RegExp(`${word}[^0-9£$€-]*[£$€]?\\s*(-?\\d+(?:\\.\\d{1,2})?)`, "i");
+        const match = clean.match(pattern);
+        if (match) return Number(match[1]);
+      }
+      return "";
+    }
+
+    function guessItem(message) {
+      const text = message.trim();
+      const match = text.match(/(?:sold|sale|item)\\s+(.+?)\\s+(?:for|at|£|\\$|€)/i);
+      if (match) return match[1].trim().replace(/[,.]$/, "");
+      return text.split(/[,.]/)[0].trim().slice(0, 64) || "Untitled sale";
+    }
+
+    function currentPlatformFee(sold) {
+      const platform = platformFees.find(item => item.name === els.platform.value) || platformFees[0];
+      return toNumber(sold) * (platform.percent / 100) + platform.fixed;
+    }
+
+    function parseMessage() {
+      const text = els.message.value;
+      const sold = els.sold.value === "" ? parseAmountAfter(text, ["sold for", "sale price", "for", "revenue"]) : toNumber(els.sold.value);
+      const cost = els.cost.value === "" ? parseAmountAfter(text, ["bought for", "paid", "cost", "purchase"]) : toNumber(els.cost.value);
+      const manualFees = els.fees.value === "" ? parseAmountAfter(text, ["platform fee", "selling fee", "fees", "fee"]) : toNumber(els.fees.value);
+      const fees = manualFees === "" ? currentPlatformFee(sold) : toNumber(manualFees);
+      const packagingName = els.packagingName.value.trim() || "Packaging";
+      const packaging = toNumber(els.packagingCost.value);
+      const turnover = toNumber(sold);
+      const totalCost = toNumber(cost) + packaging + fees;
+      const profit = turnover - totalCost;
+      const margin = turnover > 0 ? profit / turnover : 0;
+
+      return {
+        id: uid(),
+        item: guessItem(text),
+        message: text.trim(),
+        platform: els.platform.value,
+        sold: turnover,
+        cost: toNumber(cost),
+        fees,
+        packagingName,
+        packaging,
+        totalCost,
+        profit,
+        margin,
+        createdAt: new Date().toISOString()
+      };
+    }
+
+    function normalizeSales(list) {
+      return list.map(sale => {
+        const packaging = toNumber(sale.packaging);
+        const fees = toNumber(sale.fees);
+        const totalCost = toNumber(sale.cost) + packaging + fees;
+        const sold = toNumber(sale.sold);
+        const profit = sold - totalCost;
+        return {
+          id: sale.id || uid(),
+          item: sale.item || "Untitled sale",
+          message: sale.message || "",
+          platform: sale.platform || "Manual fee",
+          sold,
+          cost: toNumber(sale.cost),
+          fees,
+          packagingName: sale.packagingName || "Packaging",
+          packaging,
+          totalCost,
+          profit,
+          margin: sold > 0 ? profit / sold : 0,
+          createdAt: sale.createdAt || new Date().toISOString()
+        };
+      });
+    }
+
+    function save() {
+      settings.taxRate = els.taxRate.value;
+      settings.taxMode = els.taxMode.value;
+      localStorage.setItem(storeKey, JSON.stringify(sales));
+      localStorage.setItem(inventoryKey, JSON.stringify(inventory));
+      localStorage.setItem(settingsKey, JSON.stringify(settings));
+    }
+
+    function renderPreview() {
+      const sale = parseMessage();
+      els.preview.innerHTML = `
+        <div class="preview-row"><span>Turnover</span><strong>${money.format(sale.sold)}</strong></div>
+        <div class="preview-row"><span>Total costs</span><strong>${money.format(sale.totalCost)}</strong></div>
+        <div class="preview-row"><span>Profit before tax</span><strong>${money.format(sale.profit)}</strong></div>
+        <div class="preview-row"><span>Profit margin</span><strong>${formatPercent(sale.margin)}</strong></div>
+      `;
+    }
+
+    function totalsFor(list) {
+      const totals = list.reduce((acc, sale) => {
+        acc.turnover += sale.sold;
+        acc.profit += sale.profit;
+        return acc;
+      }, { turnover: 0, profit: 0 });
+      const taxRate = Math.max(0, toNumber(els.taxRate.value)) / 100;
+      const taxable = els.taxMode.value === "turnover" ? totals.turnover : Math.max(0, totals.profit);
+      const tax = taxable * taxRate;
+      return { ...totals, tax, net: totals.profit - tax, margin: totals.turnover > 0 ? totals.profit / totals.turnover : 0 };
+    }
+
+    function renderSummary() {
+      const totals = totalsFor(sales);
+      els.turnoverTotal.textContent = money.format(totals.turnover);
+      els.profitTotal.textContent = money.format(totals.profit);
+      els.taxTotal.textContent = money.format(totals.tax);
+      els.netTotal.textContent = money.format(totals.net);
+      els.marginTotal.textContent = formatPercent(totals.margin);
+    }
+
+    function renderSales() {
+      const query = els.search.value.trim().toLowerCase();
+      const visible = sales.filter(sale => {
+        return sale.item.toLowerCase().includes(query) || sale.message.toLowerCase().includes(query);
+      });
+
+      els.countLabel.textContent = `${visible.length} ${visible.length === 1 ? "sale" : "sales"}`;
+      if (!visible.length) {
+        els.messages.innerHTML = `<div class="empty">No sales match the current view.</div>`;
+        return;
+      }
+
+      els.messages.innerHTML = visible.map(sale => `
+        <article class="message-card">
+          <div>
+            <h3>${escapeHtml(sale.item)}</h3>
+            <p class="subtle">${escapeHtml(sale.message)}</p>
+            <div class="pill-row">
+              <span class="pill">Sale ${money.format(sale.sold)}</span>
+              <span class="pill">Cost ${money.format(sale.cost)}</span>
+              <span class="pill">${escapeHtml(sale.packagingName)} ${money.format(sale.packaging)}</span>
+              <span class="pill">${escapeHtml(sale.platform)} fees ${money.format(sale.fees)}</span>
+              <span class="pill profit-pill">Profit ${money.format(sale.profit)}</span>
+              <span class="pill profit-pill">Margin ${formatPercent(sale.margin)}</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="icon-button" title="Delete sale" aria-label="Delete sale" data-delete-sale="${sale.id}">×</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderMonthly() {
+      const months = new Map();
+      sales.forEach(sale => {
+        const key = (sale.createdAt || "").slice(0, 7) || "Unknown";
+        const item = months.get(key) || { month: key, count: 0, turnover: 0, profit: 0 };
+        item.count += 1;
+        item.turnover += sale.sold;
+        item.profit += sale.profit;
+        months.set(key, item);
+      });
+
+      const rows = [...months.values()].sort((a, b) => b.month.localeCompare(a.month));
+      els.monthlyTable.innerHTML = rows.length ? `
+        <div class="table-row table-head"><span>Month</span><span>Sales</span><span>Turnover</span><span>Profit / margin</span></div>
+        ${rows.map(row => `
+          <div class="table-row">
+            <strong>${escapeHtml(row.month)}</strong>
+            <span>${row.count}</span>
+            <span>${money.format(row.turnover)}</span>
+            <span>${money.format(row.profit)} · ${formatPercent(row.turnover > 0 ? row.profit / row.turnover : 0)}</span>
+          </div>
+        `).join("")}
+      ` : `<div class="empty">Monthly numbers appear after your first sale.</div>`;
+    }
+
+    function renderInventory() {
+      const query = els.search.value.trim().toLowerCase();
+      const visible = inventory.filter(item => item.name.toLowerCase().includes(query));
+      const totalCost = inventory.reduce((sum, item) => sum + toNumber(item.cost), 0);
+      const listedValue = inventory.reduce((sum, item) => sum + toNumber(item.listPrice), 0);
+      const listed = inventory.filter(item => item.status === "Listed").length;
+
+      els.inventoryTotals.innerHTML = `
+        <div class="preview-row"><span>Items</span><strong>${inventory.length}</strong></div>
+        <div class="preview-row"><span>Listed</span><strong>${listed}</strong></div>
+        <div class="preview-row"><span>Total cost</span><strong>${money.format(totalCost)}</strong></div>
+        <div class="preview-row"><span>List value</span><strong>${money.format(listedValue)}</strong></div>
+      `;
+
+      els.inventoryList.innerHTML = visible.length ? visible.map(item => `
+        <article class="message-card">
+          <div>
+            <h3>${escapeHtml(item.name)}</h3>
+            <div class="pill-row">
+              <span class="pill">Cost ${money.format(item.cost)}</span>
+              <span class="pill">List ${money.format(item.listPrice)}</span>
+              <span class="pill status-pill">${escapeHtml(item.status)}</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="icon-button" title="Mark sold" aria-label="Mark sold" data-sold-inventory="${item.id}">✓</button>
+            <button class="icon-button" title="Delete item" aria-label="Delete item" data-delete-inventory="${item.id}">×</button>
+          </div>
+        </article>
+      `).join("") : `<div class="empty">No inventory items match the current view.</div>`;
+    }
+
+    function renderInsights() {
+      const bestProfit = [...sales].sort((a, b) => b.profit - a.profit).slice(0, 6);
+      const groups = new Map();
+      sales.forEach(sale => {
+        const key = sale.item.toLowerCase();
+        const item = groups.get(key) || { item: sale.item, count: 0, profit: 0 };
+        item.count += 1;
+        item.profit += sale.profit;
+        groups.set(key, item);
+      });
+      const bestNames = [...groups.values()].sort((a, b) => b.count - a.count || b.profit - a.profit).slice(0, 6);
+
+      els.bestProfitTable.innerHTML = bestProfit.length ? bestProfit.map(sale => `
+        <div class="table-row"><strong>${escapeHtml(sale.item)}</strong><span>${escapeHtml(sale.platform)}</span><span>${money.format(sale.sold)}</span><span>${money.format(sale.profit)} · ${formatPercent(sale.margin)}</span></div>
+      `).join("") : `<div class="empty">Best profit items appear after sales are added.</div>`;
+
+      els.bestSellerTable.innerHTML = bestNames.length ? bestNames.map(row => `
+        <div class="table-row"><strong>${escapeHtml(row.item)}</strong><span>${row.count} sold</span><span></span><span>${money.format(row.profit)}</span></div>
+      `).join("") : `<div class="empty">Best sellers appear after sales are added.</div>`;
+    }
+
+    function renderPresets() {
+      els.packagingPresets.innerHTML = settings.packagingPresets.map(item => `<option value="${escapeHtml(item.name)}">`).join("");
+      els.presetList.innerHTML = settings.packagingPresets.map(item => `
+        <button class="pill" type="button" data-use-preset="${escapeHtml(item.name)}">${escapeHtml(item.name)} ${money.format(item.cost)}</button>
+      `).join("");
+    }
+
+    function renderAll() {
+      renderSummary();
+      renderSales();
+      renderMonthly();
+      renderInventory();
+      renderInsights();
+      renderPresets();
+      renderPreview();
+    }
+
+    function clearForm() {
+      els.message.value = "";
+      els.sold.value = "";
+      els.cost.value = "";
+      els.fees.value = "";
+      els.packagingName.value = "";
+      els.packagingCost.value = "";
+      els.platform.value = "Manual fee";
+      renderPreview();
+      els.message.focus();
+    }
+
+    function addSale() {
+      const sale = parseMessage();
+      if (!sale.message || sale.sold <= 0) {
+        els.message.focus();
+        return;
+      }
+      sales = [sale, ...sales];
+      save();
+      clearForm();
+      renderAll();
+    }
+
+    function addInventory() {
+      const name = els.inventoryItem.value.trim();
+      if (!name) {
+        els.inventoryItem.focus();
+        return;
+      }
+      inventory = [{
+        id: uid(),
+        name,
+        cost: toNumber(els.inventoryCost.value),
+        listPrice: toNumber(els.inventoryListPrice.value),
+        status: els.inventoryStatus.value,
+        createdAt: new Date().toISOString()
+      }, ...inventory];
+      els.inventoryItem.value = "";
+      els.inventoryCost.value = "";
+      els.inventoryListPrice.value = "";
+      els.inventoryStatus.value = "Listed";
+      save();
+      renderAll();
+    }
+
+    function downloadFile(filename, type, content) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCsv() {
+      const headers = ["date", "item", "message", "platform", "sale_price", "item_cost", "packaging_type", "packaging_cost", "fees", "profit", "margin_percent"];
+      const rows = sales.map(sale => headers.map(key => {
+        const value = {
+          date: sale.createdAt,
+          item: sale.item,
+          message: sale.message,
+          platform: sale.platform,
+          sale_price: sale.sold,
+          item_cost: sale.cost,
+          packaging_type: sale.packagingName,
+          packaging_cost: sale.packaging,
+          fees: sale.fees,
+          profit: sale.profit,
+          margin_percent: (sale.margin * 100).toFixed(1)
+        }[key];
+        return `"${String(value ?? "").replace(/"/g, '""')}"`;
+      }).join(","));
+      downloadFile("resell-ledger-sales.csv", "text/csv", [headers.join(","), ...rows].join("\n"));
+    }
+
+    function exportBackup() {
+      downloadFile("resell-ledger-backup.json", "application/json", JSON.stringify({ sales, inventory, settings }, null, 2));
+    }
+
+    function importBackup(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          sales = normalizeSales(data.sales || []);
+          inventory = data.inventory || [];
+          Object.assign(settings, data.settings || {});
+          els.taxRate.value = settings.taxRate || "20";
+          els.taxMode.value = settings.taxMode || "profit";
+          save();
+          renderAll();
+        } catch {
+          alert("That backup file could not be imported.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    platformFees.forEach(item => {
+      const option = document.createElement("option");
+      option.value = item.name;
+      option.textContent = item.name;
+      els.platform.append(option);
+    });
+
+    els.taxRate.value = settings.taxRate || "20";
+    els.taxMode.value = settings.taxMode || "profit";
+
+    ["input", "change"].forEach(eventName => {
+      [els.message, els.sold, els.cost, els.fees, els.packagingName, els.packagingCost, els.platform].forEach(el => {
+        el.addEventListener(eventName, renderPreview);
+      });
+    });
+
+    [els.taxRate, els.taxMode].forEach(el => {
+      el.addEventListener("input", () => {
+        save();
+        renderAll();
+      });
+      el.addEventListener("change", () => {
+        save();
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(item => item.classList.remove("active"));
+        document.querySelectorAll(".view").forEach(item => item.classList.remove("active"));
+        tab.classList.add("active");
+        document.querySelector(`#${tab.dataset.view}View`).classList.add("active");
+      });
+    });
+
+    els.packagingName.addEventListener("change", () => {
+      const preset = settings.packagingPresets.find(item => item.name.toLowerCase() === els.packagingName.value.trim().toLowerCase());
+      if (preset) els.packagingCost.value = preset.cost;
+      renderPreview();
+    });
+
+    els.presetList.addEventListener("click", event => {
+      const name = event.target.dataset.usePreset;
+      if (!name) return;
+      const preset = settings.packagingPresets.find(item => item.name === name);
+      if (!preset) return;
+      els.packagingName.value = preset.name;
+      els.packagingCost.value = preset.cost;
+      renderPreview();
+    });
+
+    els.savePresetBtn.addEventListener("click", () => {
+      const name = els.presetName.value.trim();
+      if (!name) return;
+      const next = { name, cost: toNumber(els.presetCost.value) };
+      settings.packagingPresets = settings.packagingPresets.filter(item => item.name.toLowerCase() !== name.toLowerCase());
+      settings.packagingPresets.push(next);
+      els.presetName.value = "";
+      els.presetCost.value = "";
+      save();
+      renderPresets();
+    });
+
+    els.addBtn.addEventListener("click", addSale);
+    els.clearBtn.addEventListener("click", clearForm);
+    els.addInventoryBtn.addEventListener("click", addInventory);
+    els.search.addEventListener("input", renderAll);
+    els.exportCsvBtn.addEventListener("click", exportCsv);
+    els.exportBackupBtn.addEventListener("click", exportBackup);
+    els.importBackupBtn.addEventListener("click", () => els.backupFile.click());
+    els.backupFile.addEventListener("change", event => {
+      if (event.target.files[0]) importBackup(event.target.files[0]);
+      event.target.value = "";
+    });
+
+    els.messages.addEventListener("click", event => {
+      const id = event.target.dataset.deleteSale;
+      if (!id) return;
+      sales = sales.filter(sale => sale.id !== id);
+      save();
+      renderAll();
+    });
+
+    els.inventoryList.addEventListener("click", event => {
+      const soldId = event.target.dataset.soldInventory;
+      const deleteId = event.target.dataset.deleteInventory;
+      if (soldId) {
+        inventory = inventory.map(item => item.id === soldId ? { ...item, status: "Sold" } : item);
+      }
+      if (deleteId) {
+        inventory = inventory.filter(item => item.id !== deleteId);
+      }
+      save();
+      renderAll();
+    });
+
+    els.resetBtn.addEventListener("click", () => {
+      if (confirm("Delete all saved sales, inventory, and presets?")) {
+        sales = [];
+        inventory = [];
+        settings.packagingPresets = defaultPackaging;
+        save();
+        renderAll();
+      }
+    });
+
+    renderAll();
+  </script>
+
+
+</body></html>
